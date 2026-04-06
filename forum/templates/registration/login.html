@@ -1,0 +1,58 @@
+<!-- forum/templates/registration/login.html -->
+{% extends 'forum/base.html' %}
+{% block title %}Вход в систему{% endblock %}
+{% block content %}
+<h2 style="margin-bottom: 24px;">🔐 Вход в систему</h2>
+<form method="post" novalidate>
+{% csrf_token %}
+<!-- Ошибки формы -->
+{% if form.errors %}
+<div class="alert alert-error" style="margin-bottom: 20px;">
+<strong>⚠️ Ошибка входа:</strong>
+<ul style="margin: 8px 0 0 20px;">
+{% for error in form.non_field_errors %}
+<li>{{ error }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+<!-- Поле: Имя пользователя -->
+<div style="margin-bottom: 16px;">
+<label for="{{ form.username.id_for_label }}"
+style="display: block; margin-bottom: 4px; font-weight: 600;">
+{{ form.username.label }}
+</label>
+{{ form.username }}
+{% if form.username.help_text %}
+<small style="color: #586069;">{{ form.username.help_text }}</small>
+{% endif %}
+</div>
+<!-- Поле: Пароль -->
+<div style="margin-bottom: 16px;">
+<label for="{{ form.password.id_for_label }}"
+style="display: block; margin-bottom: 4px; font-weight: 600;">
+{{ form.password.label }}
+</label>
+{{ form.password }}
+</div>
+<!-- Кнопки -->
+<div style="margin-top: 24px;">
+<button type="submit" class="btn">
+✓ Войти
+</button>
+</div>
+</form>
+<div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid #e1e4e8;">
+<p style="color: #586069;">
+Нет аккаунта?
+<a href="{% url 'forum:register' %}" style="color: #0366d6;">
+Зарегистрироваться
+</a>
+</p>
+<p style="color: #586069; margin-top: 8px;">
+<a href="{% url 'forum:index' %}" style="color: #0366d6;">
+← Вернуться на главную
+</a>
+</p>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+<!-- forum/templates/registration/register.html -->
+{% extends 'forum/base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<h2 style="margin-bottom: 24px;">📝 Регистрация</h2>
+<form method="post" novalidate>
+{% csrf_token %}
+<!-- Ошибки формы -->
+{% if form.errors %}
+<div class="alert alert-error" style="margin-bottom: 20px;">
+<strong>⚠️ Исправьте ошибки:</strong>
+<ul style="margin: 8px 0 0 20px;">
+{% for field in form %}
+{% for error in field.errors %}
+<li>{{ field.label }}: {{ error }}</li>
+{% endfor %}
+{% endfor %}
+{% for error in form.non_field_errors %}
+<li>{{ error }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+<!-- Поле: Имя пользователя -->
+<div style="margin-bottom: 16px;">
+<label for="{{ form.username.id_for_label }}"
+style="display: block; margin-bottom: 4px; font-weight: 600;">
+{{ form.username.label }}
+</label>
+{{ form.username }}
+{% if form.username.help_text %}
+<small style="color: #586069;">{{ form.username.help_text }}</small>
+{% endif %}
+</div>
+<!-- Поле: Email -->
+<div style="margin-bottom: 16px;">
+<label for="{{ form.email.id_for_label }}"
+style="display: block; margin-bottom: 4px; font-weight: 600;">
+{{ form.email.label }}
+</label>
+{{ form.email }}
+{% if form.email.help_text %}
+<small style="color: #586069;">{{ form.email.help_text }}</small>
+{% endif %}
+</div>
+<!-- Поле: Пароль -->
+<div style="margin-bottom: 16px;">
+<label for="{{ form.password1.id_for_label }}"
+style="display: block; margin-bottom: 4px; font-weight: 600;">
+{{ form.password1.label }}
+</label>
+{{ form.password1 }}
+{% if form.password1.help_text %}
+<small style="color: #586069;">{{ form.password1.help_text }}</small>
+{% endif %}
+</div>
+<!-- Поле: Подтверждение пароля -->
+<div style="margin-bottom: 16px;">
+<label for="{{ form.password2.id_for_label }}"
+style="display: block; margin-bottom: 4px; font-weight: 600;">
+{{ form.password2.label }}
+</label>
+{{ form.password2 }}
+{% if form.password2.help_text %}
+<small style="color: #586069;">{{ form.password2.help_text }}</small>
+{% endif %}
+</div>
+<!-- Кнопки -->
+<div style="margin-top: 24px;">
+<button type="submit" class="btn">
+✓ Зарегистрироваться
+</button>
+</div>
+</form>
+<div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid #e1e4e8;">
+<p style="color: #586069;">
+Уже есть аккаунт?
+<a href="{% url 'forum:login' %}" style="color: #0366d6;">
+Войти
+</a>
+</p>
+<p style="color: #586069; margin-top: 8px;">
+<a href="{% url 'forum:index' %}" style="color: #0366d6;">
+← Вернуться на главную
+</a>
+</p>
+</div>
+{% endblock %}

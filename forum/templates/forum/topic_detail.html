@@ -1,0 +1,77 @@
+<!-- forum/templates/forum/topic_detail.html -->
+{% extends 'forum/base.html' %}
+{% block title %}{{ topic.title }}{% endblock %}
+{% block content %}
+<!-- Корневой пост (тема) -- всегда глубина 0 -->
+<article class="post depth-0">
+<div class="post-header">
+<span class="post-author">🌳 {{ topic.author.username }}</span>
+<time datetime="{{ topic.created_at.isoformat }}">
+{{ topic.created_at|date:"d.m.Y H:i" }}
+</time>
+</div>
+<h2>{{ topic.title }}</h2>
+<div class="post-content">{{ topic.content|linebreaks }}</div>
+<!-- Кнопка ответа на тему -->
+{% if user.is_authenticated %}
+<div style="margin-top:12px">
+<a href="{% url 'forum:reply_to_post' parent_id=topic.id %}"
+class="btn btn-secondary">
+💬 Ответить
+</a>
+</div>
+{% endif %}
+</article>
+<!-- Дерево ответов -->
+{% if replies %}
+<h3 style="margin:24px 0 16px">Ответы ({{ replies|length }})</h3>
+{% for reply in replies %}
+<article class="post depth-{{ reply.depth }}">
+<div class="post-header">
+<span class="post-author">
+{% if reply.depth == 1 %}🔁{% elif reply.depth > 1 %}└─{% endif %}
+{{ reply.author.username }}
+</span>
+<time datetime="{{ reply.created_at.isoformat }}">
+{{ reply.created_at|date:"d.m.Y H:i" }}
+</time>
+</div>
+<div class="post-content">{{ reply.content|linebreaks }}</div>
+{% if user.is_authenticated %}
+<div style="margin-top:8px">
+<a href="{% url 'forum:reply_to_post' parent_id=reply.id %}"
+style="font-size:0.9em;color:#0366d6;text-decoration:none">
+↩️ Ответить на это сообщение
+</a>
+</div>
+{% endif %}
+</article>
+{% endfor %}
+{% else %}
+<p style="margin:24px 0;color:#666">
+Пока нет ответов. Будьте первым! 👇
+</p>
+{% endif %}
+<!-- Форма быстрого ответа на тему -->
+{% if user.is_authenticated %}
+<section style="margin-top:32px;padding-top:20px;border-top:1px solid #e1e4e8">
+<h4>✍️ Написать ответ</h4>
+<form method="post" action="{% url 'forum:reply_to_post' parent_id=topic.id %}">
+{% csrf_token %}
+{{ form.content }}
+<button type="submit" style="margin-top:8px">Отправить ответ</button>
+</form>
+</section>
+{% else %}
+<p style="margin:24px 0;padding:12px;background:#f6f8fa;border-radius:4px">
+<a href="{% url 'forum:login' %}">Войдите</a> или
+<a href="{% url 'forum:register' %}">зарегистрируйтесь</a>,
+чтобы участвовать в обсуждении.
+</p>
+{% endif %}
+<div style="margin-top:24px">
+<a href="{% url 'forum:category_detail' category_id=topic.category.id %}">
+← Вернуться к списку тем
+</a>
+</div>
+{% endblock %}

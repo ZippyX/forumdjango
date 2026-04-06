@@ -1,0 +1,60 @@
+<!-- forum/templates/forum/category_detail.html -->
+{% extends 'forum/base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<div style="margin-bottom: 20px;">
+<a href="{% url 'forum:index' %}"
+style="color: #0366d6; text-decoration: none;">
+← Назад к категориям
+</a>
+</div>
+<h2 style="margin-bottom: 8px;">📁 {{ category.name }}</h2>
+<p style="color: #586069; margin-bottom: 24px;">
+{{ category.description|default:"Описание отсутствует" }}
+</p>
+{% if user.is_authenticated %}
+<div style="margin-bottom: 24px;">
+<a href="{% url 'forum:create_topic' category_id=category.id %}"
+class="btn">
+➕ Создать новую тему
+</a>
+</div>
+{% else %}
+<div class="alert" style="margin-bottom: 24px;">
+🔐 <a href="{% url 'forum:login' %}">Войдите</a> или
+<a href="{% url 'forum:register' %}">зарегистрируйтесь</a>,
+чтобы создать тему.
+</div>
+{% endif %}
+{% if topics %}
+<table>
+<thead>
+<tr>
+<th style="width: 50%;">Тема</th>
+<th style="width: 25%;">Автор</th>
+<th style="width: 25%;">Дата</th>
+</tr>
+</thead>
+<tbody>
+{% for topic in topics %}
+<tr>
+<td>
+<a href="{% url 'forum:topic_detail' post_id=topic.id %}"
+style="font-weight: 600; color: #0366d6; text-decoration: none;">
+🌳 {{ topic.title }}
+</a>
+</td>
+<td>{{ topic.author.username }}</td>
+<td style="color: #586069;">
+{{ topic.created_at|date:"d.m.Y H:i" }}
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<div class="alert">
+📭 В этой категории пока нет тем. Будьте первым!
+</div>
+{% endif %}
+{% endblock %}

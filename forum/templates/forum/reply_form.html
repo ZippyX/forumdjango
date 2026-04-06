@@ -1,0 +1,60 @@
+<!-- forum/templates/forum/reply_form.html -->
+{% extends 'forum/base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<div style="margin-bottom: 20px;">
+<a href="{% url 'forum:topic_detail' post_id=parent.id %}"
+style="color: #0366d6; text-decoration: none;">
+← Назад к теме
+</a>
+</div>
+<h2 style="margin-bottom: 8px;">↩️ Ответ на сообщение</h2>
+<p style="color: #586069; margin-bottom: 24px;">
+Отвечаете пользователю <strong>{{ parent.author.username }}</strong>
+</p>
+<!-- Цитируемое сообщение -->
+<div class="post depth-1" style="margin-bottom: 24px;">
+<div class="post-header">
+<span class="post-author">{{ parent.author.username }}</span>
+<time>{{ parent.created_at|date:"d.m.Y H:i" }}</time>
+</div>
+<div class="post-content" style="max-height: 150px; overflow: auto; background: #f6f8fa; padding: 12px; border-radius: 4px;">
+{{ parent.content|linebreaks }}
+</div>
+</div>
+<form method="post" novalidate>
+{% csrf_token %}
+<!-- Ошибки формы -->
+{% if form.errors %}
+<div class="alert alert-error" style="margin-bottom: 20px;">
+<strong>⚠️ Исправьте ошибки:</strong>
+<ul style="margin: 8px 0 0 20px;">
+{% for field in form %}
+{% for error in field.errors %}
+<li>{{ error }}</li>
+{% endfor %}
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+<!-- Поле: Текст ответа -->
+<div style="margin-bottom: 16px;">
+<label for="{{ form.content.id_for_label }}"
+style="display: block; margin-bottom: 4px; font-weight: 600;">
+{{ form.content.label }}
+</label>
+{{ form.content }}
+</div>
+<!-- Кнопки -->
+<div style="margin-top: 24px;">
+<button type="submit" class="btn">
+✓ Отправить ответ
+</button>
+<a href="{% url 'forum:topic_detail' post_id=parent.id %}"
+class="btn btn-secondary"
+style="margin-left: 8px;">
+✕ Отмена
+</a>
+</div>
+</form>
+{% endblock %}

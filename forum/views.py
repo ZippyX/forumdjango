@@ -1,4 +1,4 @@
- forum/views.py
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import login, authenticate,logout
@@ -166,4 +166,4 @@ def register(request):
         'form': form,
         'page_title': 'Регистрация'
     }
-    return render(request, 'registration/register.html', context)
+    return render(request, 'forum/register.html', context)

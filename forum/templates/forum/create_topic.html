@@ -1,0 +1,75 @@
+<!-- forum/templates/forum/create_topic.html -->
+{% extends 'forum/base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<div style="margin-bottom: 20px;">
+<a href="{% url 'forum:category_detail' category_id=category.id %}"
+style="color: #0366d6; text-decoration: none;">
+← Назад к категории
+</a>
+</div>
+<h2 style="margin-bottom: 24px;">➕ Новая тема в "{{ category.name }}"</h2>
+<form method="post" novalidate>
+{% csrf_token %}
+<!-- Ошибки формы -->
+{% if form.errors %}
+<div class="alert alert-error" style="margin-bottom: 20px;">
+<strong>⚠️ Исправьте ошибки:</strong>
+<ul style="margin: 8px 0 0 20px;">
+{% for field in form %}
+{% for error in field.errors %}
+<li>{{ field.label }}: {{ error }}</li>
+{% endfor %}
+{% endfor %}
+{% for error in form.non_field_errors %}
+<li>{{ error }}</li>
+{% endfor %}
+</ul>
+</div>
+{% endif %}
+<!-- Поле: Категория -->
+<div style="margin-bottom: 16px;">
+<label for="{{ form.category.id_for_label }}"
+style="display: block; margin-bottom: 4px; font-weight: 600;">
+{{ form.category.label }}
+</label>
+{{ form.category }}
+{% if form.category.help_text %}
+<small style="color: #586069;">{{ form.category.help_text }}</small>
+{% endif %}
+</div>
+<!-- Поле: Заголовок -->
+<div style="margin-bottom: 16px;">
+<label for="{{ form.title.id_for_label }}"
+style="display: block; margin-bottom: 4px; font-weight: 600;">
+{{ form.title.label }}
+</label>
+{{ form.title }}
+{% if form.title.help_text %}
+<small style="color: #586069;">{{ form.title.help_text }}</small>
+{% endif %}
+</div>
+<!-- Поле: Текст -->
+<div style="margin-bottom: 16px;">
+<label for="{{ form.content.id_for_label }}"
+style="display: block; margin-bottom: 4px; font-weight: 600;">
+{{ form.content.label }}
+</label>
+{{ form.content }}
+{% if form.content.help_text %}
+<small style="color: #586069;">{{ form.content.help_text }}</small>
+{% endif %}
+</div>
+<!-- Кнопки -->
+<div style="margin-top: 24px;">
+<button type="submit" class="btn">
+✓ Создать тему
+</button>
+<a href="{% url 'forum:category_detail' category_id=category.id %}"
+class="btn btn-secondary"
+style="margin-left: 8px; background: #6f42c1;">
+✕ Отмена
+</a>
+</div>
+</form>
+{% endblock %}

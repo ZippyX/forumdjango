@@ -1,0 +1,49 @@
+<!-- forum/templates/forum/index.html -->
+{% extends 'forum/base.html' %}
+{% block title %}{{ page_title }}{% endblock %}
+{% block content %}
+<h2 style="margin-bottom: 20px;">📁 Категории форума</h2>
+{% if categories %}
+<table>
+<thead>
+<tr>
+<th style="width: 40%;">Название</th>
+<th style="width: 45%;">Описание</th>
+<th style="width: 15%;">Тем</th>
+</tr>
+</thead>
+<tbody>
+{% for category in categories %}
+<tr>
+<td>
+<a href="{% url 'forum:category_detail' category_id=category.id %}"
+style="font-weight: 600; color: #0366d6; text-decoration: none;">
+{{ category.name }}
+</a>
+</td>
+<td style="color: #586069;">
+{{ category.description|default:"—" }}
+</td>
+<td>
+<span style="background: #f6f8fa; padding: 4px 8px; border-radius: 4px;">
+{{ category.topics_count|default:0 }}
+</span>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+{% else %}
+<div class="alert">
+📭 Категорий пока нет. Обратитесь к администратору.
+</div>
+{% endif %}
+{% if user.is_authenticated %}
+<div style="margin-top: 24px; padding: 16px; background: #f6f8fa; border-radius: 6px;">
+<p style="margin-bottom: 8px;">
+👋 <strong>{{ user.username }}</strong>, выберите категорию выше,
+чтобы создать новую тему.
+</p>
+</div>
+{% endif %}
+{% endblock %}
